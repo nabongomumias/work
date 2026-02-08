@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Introduction to Web Design & Development</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Reset and base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header styles */
+        header {
+            background: linear-gradient(135deg, #2c3e50, #4a6491);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        header .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        header i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+
+        /* Navigation styles */
+        nav {
+            background-color: #2c3e50;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        nav li {
+            margin: 0;
+        }
+
+        nav a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background-color: #3498db;
+            color: white;
+        }
+
+        nav i {
+            margin-right: 8px;
+        }
+
+        /* Main content styles */
+        main {
+            padding: 2rem 0;
+        }
+
+        section {
+            margin-bottom: 3rem;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            color: #2c3e50;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid #3498db;
+            display: flex;
+            align-items: center;
+        }
+
+        h2 i {
+            margin-right: 10px;
+            color: #3498db;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        /* Content wrapper for text and images */
+        .content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+
+        .reverse {
+            flex-direction: row-reverse;
+        }
+
+        .text-content {
+            flex: 2;
+        }
+
+        .image-placeholder {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .placeholder-img {
+            width: 250px;
+            height: 200px;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .placeholder-img i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Tools section styles */
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .tool-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 4px solid #3498db;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .html {
+            background-color: #e34c26;
+        }
+
+        .css {
+            background-color: #264de4;
+        }
+
+        .js {
+            background-color: #f0db4f;
+            color: #333 !important;
+        }
+
+        .vscode {
+            background-color: #0078d7;
+        }
+
+        .tool-card h3 {
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+
+        /* VS Code section */
+        .vs-code-section {
+            background-color: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border-left: 4px solid #0078d7;
+            margin-top: 2rem;
+        }
+
+        .vs-code-section h3 {
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .vs-code-section h3 i {
+            margin-right: 10px;
+            color: #0078d7;
+        }
+
+        .vs-code-section ul, .vs-code-section ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .vs-code-section li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Lists styling */
+        ul, ol {
+            margin-left: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer styles */
+        footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 2rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-sub {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        .footer-icons {
+            margin-top: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .footer-icons i {
+            margin: 0 10px;
+            color: #3498db;
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .content-wrapper, .reverse {
+                flex-direction: column;
+            }
+            
+            .placeholder-img {
+                width: 100%;
+                max-width: 300px;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav a {
+                width: 100%;
+                text-align: center;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .tools-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-code"></i> Introduction to Web Design & Development</h1>
+            <p class="subtitle">Creating the Digital World One Website at a Time</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#home"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#design"><i class="fas fa-palette"></i> Web Design</a></li>
+                <li><a href="#development"><i class="fas fa-laptop-code"></i> Web Development</a></li>
+                <li><a href="#tools"><i class="fas fa-tools"></i> Tools & Technologies</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="intro">
+            <h2><i class="fas fa-globe"></i> What is Web Design & Development?</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>Web design and development is the process of creating websites and web applications that run online on a browser. It involves both the visual design (how it looks) and the functional development (how it works).</p>
+                    <p>In today's digital age, having a strong online presence is crucial for businesses, organizations, and individuals. Web professionals combine creativity with technical skills to build engaging, user-friendly websites.</p>
+                </div>
+                <div class="image-placeholder">
+                    <div class="placeholder-img">
+                        <i class="fas fa-desktop"></i>
+                        <p>Web Design & Development</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="design">
+            <h2><i class="fas fa-paint-brush"></i> Web Design: The Visual Aspect</h2>
+            <div class="content-wrapper reverse">
+                <div class="image-placeholder">
+                    <div class="placeholder-img">
+                        <i class="fas fa-palette"></i>
+                        <p>Design Elements</p>
+                    </div>
+                </div>
+                <div class="text-content">
+                    <p>Web design focuses on the aesthetic and usability aspects of a website. Designers create the layout, color schemes, typography, and visual elements that users interact with. Good web design is not just about looking good—it's about creating an intuitive user experience.</p>
+                    <p>Key principles of web design include balance, contrast, emphasis, consistency, and unity. Modern web design also emphasizes responsive design, ensuring websites look great on all devices from desktops to smartphones.</p>
+                    <p>Tools commonly used by web designers include Adobe Photoshop, Illustrator, Sketch, and Figma. Designers also need to understand HTML and CSS to effectively communicate with developers.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="development">
+            <h2><i class="fas fa-cogs"></i> Web Development: The Technical Foundation</h2>
+            <div class="content-wrapper">
+                <div class="text-content">
+                    <p>Web development involves building and maintaining websites using programming languages and frameworks. Developers take the designs and turn them into fully functional websites.</p>
+                    <p>There are three main types of web development:</p>
+                    <ul>
+                        <li><strong>Front-end Development:</strong> Concerned with what users see (HTML, CSS, JavaScript)</li>
+                        <li><strong>Back-end Development:</strong> Handles server-side logic and databases (PHP, Python, Node.js)</li>
+                        <li><strong>Full-stack Development:</strong> Combines both front-end and back-end skills</li>
+                    </ul>
+                    <p>Modern web development often involves using frameworks like React, Angular, or Vue.js for front-end development, and Express, Django, or Laravel for back-end development.</p>
+                </div>
+                <div class="image-placeholder">
+                    <div class="placeholder-img">
+                        <i class="fas fa-code"></i>
+                        <p>Coding Process</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools">
+            <h2><i class="fas fa-toolbox"></i> Essential Tools & Technologies</h2>
+            <p>Web design and development require a variety of tools and technologies. Here are some of the most essential ones:</p>
+            
+            <div class="tools-grid">
+                <div class="tool-card">
+                    <div class="tool-icon html">
+                        <i class="fab fa-html5"></i>
+                    </div>
+                    <h3>HTML5</h3>
+                    <p>The standard markup language for creating web pages and applications.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon css">
+                        <i class="fab fa-css3-alt"></i>
+                    </div>
+                    <h3>CSS3</h3>
+                    <p>Used for styling and layout of web pages, including colors, fonts, and responsiveness.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon js">
+                        <i class="fab fa-js"></i>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <p>A programming language that enables interactive web pages and dynamic content.</p>
+                </div>
+                
+                <div class="tool-card">
+                    <div class="tool-icon vscode">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>VS Code</h3>
+                    <p>A popular code editor with powerful features for web development.</p>
+                </div>
+            </div>
+            
+            <div class="vs-code-section">
+                <h3><i class="fas fa-laptop-code"></i> Why VS Code is Popular for Web Development</h3>
+                <p>Visual Studio Code (VS Code) is a free, open-source code editor developed by Microsoft. It has become the preferred editor for many web developers because of its:</p>
+                <ul>
+                    <li>Intelligent code completion and syntax highlighting</li>
+                    <li>Built-in Git integration for version control</li>
+                    <li>Extensive library of extensions for additional functionality</li>
+                    <li>Integrated terminal for running commands</li>
+                    <li>Debugging capabilities for JavaScript and other languages</li>
+                    <li>Lightweight yet powerful performance</li>
+                </ul>
+                <p>For this assignment, we're using VS Code to create this webpage about web design and development!</p>
+            </div>
+        </section>
+        
+        <section id="conclusion">
+            <h2><i class="fas fa-graduation-cap"></i> Getting Started in Web Design & Development</h2>
+            <p>If you're interested in pursuing web design or development, here are some steps to begin:</p>
+            <ol>
+                <li>Learn the fundamentals: HTML, CSS, and JavaScript</li>
+                <li>Practice by building simple projects (like this webpage!)</li>
+                <li>Explore design principles or back-end technologies based on your interests</li>
+                <li>Build a portfolio to showcase your work</li>
+                <li>Stay updated with the latest trends and technologies</li>
+            </ol>
+            <p>The field of web design and development is constantly evolving, offering endless opportunities for creativity and problem-solving. Whether you're interested in the visual aspects or the technical challenges, there's a place for you in this dynamic industry.</p>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>Web Design & Development Introduction Page | Created with HTML, CSS, and VS Code</p>
+            <p class="footer-sub">This is a sample webpage for educational purposes</p>
+            <div class="footer-icons">
+                <i class="fab fa-html5"></i>
+                <i class="fab fa-css3-alt"></i>
+                <i class="fab fa-js"></i>
+                <i class="fas fa-code"></i>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
